@@ -24,6 +24,7 @@ $ npm install @nestjs!/prisma
 
 Once the installation process is complete, we can import the `PrismaModule` into the root `AppModule`.
 
+`app.module.ts`
 ```typescript
 import { Module } from '@nestjs/common';
 import { PrismaModule} from '@nestjs!/prisma';
@@ -51,8 +52,9 @@ export class AppModule {}
 
 ## Models
 
+`comment.entity.ts`
 ```typescript
-import { Model} from '@nestjs!/prisma';
+import { Model } from '@nestjs!/prisma';
 
 @Model()
 export class Comment {
@@ -60,6 +62,7 @@ export class Comment {
 }
 ```
 
+`schema.prisma`
 ```prisma
 model Comment {
   // Fields
@@ -71,3 +74,30 @@ model Comment {
 - `blocks` see [here](#blocks).
 - `options` currently, it only has one parameter `comment` for add a description text.
 
+## Fields
+
+`comment.entity.ts`
+```typescript
+import { Model, Field } from '@nestjs!/prisma';
+
+@Model()
+export class Comment {
+  @Field(String(Id, Default('auto()'), Map('_id'), Db.ObjectId))
+  id: MongooseSchema.Types.ObjectId;
+
+  @Field()
+  title: string;
+
+  @Field()
+  content: string;
+}
+```
+
+`schema.prisma`
+```prisma
+model Comment {
+  id      String @id @default(auto()) @map("_id") @db.ObjectId
+  title   String
+  content String
+}
+```
