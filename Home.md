@@ -354,7 +354,7 @@ export class Comment {
 
 ```prisma
 model Comment {
-  @@map('users')
+  @@map('comments')
 
   // fields
 }
